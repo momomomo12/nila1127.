@@ -151,6 +151,7 @@ static uint32_t hf_outgoing_cb(uint8_t *buf, uint32_t sz) {
 
 /* ---------- HFP events ---------- */
 static void hf_cb(esp_hf_client_cb_event_t event, esp_hf_client_cb_param_t *p) {
+    Serial.print("HF EVT: "); Serial.println((int)event);
   switch (event) {
     case ESP_HF_CLIENT_CONNECTION_STATE_EVT:
       s_hf_slc = (p->conn_stat.state == ESP_HF_CLIENT_CONNECTION_STATE_SLC_CONNECTED);
