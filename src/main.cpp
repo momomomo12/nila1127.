@@ -266,7 +266,7 @@ void setup() {
   handsfree_begin();                                       // after the A2DP stack is up
   delay(300);
 
-  esp_err_t result = esp_bt_gap_set_scan_mode(ESP_BT_SCAN_MODE_CONNECTABLE_DISCOVERABLE);
+  esp_err_t result = esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
   if (result == ESP_OK) Serial.println("NILA IS DISCOVERABLE");
   else { Serial.print("GAP ERROR: "); Serial.println((int)result); }
 
